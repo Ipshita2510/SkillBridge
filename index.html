@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="SkillBridge AI — Upload your resume and discover personalized career paths powered by AI skill analysis." />
+  <title>SkillBridge AI | Career Intelligence Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+</head>
+<body>
+
+  <!-- ========== NAV ========== -->
+  <nav class="nav" id="navbar">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo">
+        <span class="logo-icon">⚡</span>
+        <span>SkillBridge<span class="logo-accent">AI</span></span>
+      </a>
+      <div class="nav-links">
+        <a href="#how-it-works">How it Works</a>
+        <a href="#upload" class="btn-nav">Analyze Resume</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ========== HERO ========== -->
+  <section class="hero" id="home">
+    <div class="hero-bg">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="orb orb-3"></div>
+    </div>
+    <div class="container hero-content">
+      <div class="badge">🚀 AI-Powered Career Intelligence</div>
+      <h1 class="hero-title">
+        Turn Your Skills Into<br/>
+        <span class="gradient-text">Your Dream Career</span>
+      </h1>
+      <p class="hero-sub">
+        Upload your resume. Our AI analyzes 500+ skills, matches you to the best-fit career paths, and generates a personalized learning roadmap in seconds.
+      </p>
+      <div class="hero-cta">
+        <a href="#upload" class="btn btn-primary" id="hero-cta-btn">
+          <span>Analyze My Resume</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+        <a href="#how-it-works" class="btn btn-ghost">See How It Works</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat">
+          <span class="stat-num">500+</span>
+          <span class="stat-label">Skills Tracked</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-num">20+</span>
+          <span class="stat-label">Career Profiles</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-num">~3s</span>
+          <span class="stat-label">Analysis Time</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== HOW IT WORKS ========== -->
+  <section class="how-it-works" id="how-it-works">
+    <div class="container">
+      <div class="section-header">
+        <div class="badge">Simple &amp; Fast</div>
+        <h2>Three Steps to Clarity</h2>
+        <p>No sign-up required. Your file never leaves your browser.</p>
+      </div>
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">01</div>
+          <div class="step-icon">📄</div>
+          <h3>Upload Resume</h3>
+          <p>Drop in any PDF resume. We extract and parse all text locally, right in your browser.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">02</div>
+          <div class="step-icon">🧠</div>
+          <h3>AI Analysis</h3>
+          <p>Our keyword engine scans for 500+ skills across technical, business, creative, and soft skill domains.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">03</div>
+          <div class="step-icon">🎯</div>
+          <h3>Get Your Roadmap</h3>
+          <p>Receive career matches ranked by fit, skill gap analysis, and a step-by-step learning roadmap.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== UPLOAD ========== -->
+  <section class="upload-section" id="upload">
+    <div class="container">
+      <div class="section-header">
+        <div class="badge">Let's Go</div>
+        <h2>Analyze Your Resume</h2>
+        <p>Privacy-first: all analysis runs in your browser. Nothing is uploaded to any server.</p>
+      </div>
+      <div class="upload-card" id="upload-card">
+        <div class="upload-zone" id="drop-zone">
+          <div class="upload-icon">
+            <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="8" y="8" width="48" height="48" rx="8"/>
+              <path d="M32 44V24M22 34l10-10 10 10"/>
+            </svg>
+          </div>
+          <h3>Drop your PDF here</h3>
+          <p>or</p>
+          <label for="file-input" class="btn btn-secondary">Browse Files</label>
+          <input type="file" id="file-input" accept=".pdf" hidden />
+          <p class="file-hint">PDF only • Processed locally in your browser</p>
+        </div>
+        <div class="file-selected" id="file-selected" hidden>
+          <div class="file-info">
+            <span class="file-icon">📄</span>
+            <div>
+              <p class="file-name" id="file-name"></p>
+              <p class="file-size" id="file-size"></p>
+            </div>
+            <button class="remove-file" id="remove-file" aria-label="Remove file">✕</button>
+          </div>
+        </div>
+        <button class="btn btn-primary btn-analyze" id="analyze-btn" disabled>
+          <span id="analyze-btn-text">Analyze Resume</span>
+          <div class="spinner" id="spinner" hidden></div>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== RESULTS ========== -->
+  <section class="results-section" id="results" hidden>
+    <div class="container">
+
+      <!-- Detected Skills -->
+      <div class="result-card" id="skills-card">
+        <div class="result-card-header">
+          <h2>🧬 Detected Skills</h2>
+          <span class="skill-count" id="skill-count-badge">0 skills</span>
+        </div>
+        <div class="skills-by-category" id="skills-by-category"></div>
+      </div>
+
+      <!-- Career Matches -->
+      <div class="result-card" id="careers-card">
+        <div class="result-card-header">
+          <h2>🎯 Career Matches</h2>
+          <p class="result-card-sub">Ranked by how well your skills align</p>
+        </div>
+        <div class="careers-grid" id="careers-grid"></div>
+      </div>
+
+      <!-- Skill Gap -->
+      <div class="result-card" id="gap-card">
+        <div class="result-card-header">
+          <h2>📈 Skill Gap Analysis</h2>
+          <p class="result-card-sub" id="gap-career-label">for your top career match</p>
+        </div>
+        <div class="gap-columns">
+          <div class="gap-col gap-have">
+            <h3>✅ You Already Have</h3>
+            <ul id="skills-have"></ul>
+          </div>
+          <div class="gap-col gap-need">
+            <h3>🚀 Skills to Acquire</h3>
+            <ul id="skills-need"></ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Roadmap -->
+      <div class="result-card" id="roadmap-card">
+        <div class="result-card-header">
+          <h2>🗺️ Your Learning Roadmap</h2>
+          <p class="result-card-sub" id="roadmap-career-label">Personalized 6-month plan</p>
+        </div>
+        <div class="roadmap" id="roadmap"></div>
+      </div>
+
+      <!-- Re-analyze -->
+      <div class="reanalyze-bar">
+        <button class="btn btn-ghost" id="reanalyze-btn">← Analyze Another Resume</button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="nav-logo">
+        <span class="logo-icon">⚡</span>
+        <span>SkillBridge<span class="logo-accent">AI</span></span>
+      </div>
+      <p class="footer-note">Built with ❤️ · 100% client-side · No data stored</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
